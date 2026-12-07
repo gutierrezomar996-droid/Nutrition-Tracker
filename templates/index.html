@@ -1,32 +1,32 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} {% block content %}
 
-{% block content %}
-
-    <div class = "hero">
-        <h2>Track Your Nutrition</h2>
-        <p>Search food</p>
-    </div>
+<div class="hero">
+  <h2>Track Your Nutrition</h2>
+  <p>Search food</p>
+</div>
 
 {% if error %}
 <div class="error-message">
-    <p>{{ error }}</p>
+  <p>{{ error }}</p>
 </div>
 {% endif %}
 
 <div class="search-container">
-    <form action = "{{ url_for('search')}}" method = "POST">
-        <input
-            type = "text"
-            name = "food_name"
-            placeholder = "search a food... (e.g. chicken breast,apple,rice)"
-            required>
-        <input 
-            type = "number"
-            name = "grams"
-            placeholder="Grams (default 100g)" min="1">
-        <button type="submit">Search</button>
-
-    </form>
+  <form action="{{ url_for('search')}}" method="POST">
+    <input
+      type="text"
+      name="food_name"
+      placeholder="search for a branded food... (e.g. hot cheetos, rice cakes)"
+      required
+    />
+    <input
+      type="number"
+      name="grams"
+      placeholder="Grams (default 100g)"
+      min="1"
+    />
+    <button type="submit">Search</button>
+  </form>
 </div>
 
 {% endblock %}
