@@ -20,7 +20,7 @@ def search_food(food_name):
         data = response.json()
         return data
     except Exception:
-        return {"products: []"}
+        return {"products:": []}
 
 #find the closest matching product to the search
 def find_best_match(products,food_name):

@@ -8,7 +8,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'nutrition-tracker-secret-key'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-key')
 
 ##Database configuration
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///nutrition.db'     ##Where to store data
